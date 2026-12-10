@@ -818,7 +818,7 @@ int main (int argc, char * const argv[]) {
         // Decide what type of QM calculation we are looking at
         string qm_type = qm_output_file.substr(0,6);
 
-        if (cmpStr(qm_type,"nwchem"))
+        if (cmpStr(qm_type,"nwchem") || cmpStr(qm_type,"_nwche"))
         {
 		qm_program = new Nwchem();
         }
@@ -1068,7 +1068,7 @@ int main (int argc, char * const argv[]) {
 						string command_line = "";
 						if (processors > 0 && processors_per_node > 0)
 						{
-							command_line = "aprun -n " + NumberToString(processors) + " -N " + NumberToString(processors_per_node) + " " + executable + " " + chm_file;
+							command_line = "srun -n " + NumberToString(processors) + " " + executable + " " + chm_file;
 						}
 						else
 						{
@@ -1080,7 +1080,6 @@ int main (int argc, char * const argv[]) {
 						cout << spacer << endl;
 						cout << endl;
 					}
-
 					// Read in data from output once finished. We need a check here in case something hasn't converged.
 					// Check if punch_output is different size to punch_template. This will only be performed after the first calculation
 					if (outputs_only)

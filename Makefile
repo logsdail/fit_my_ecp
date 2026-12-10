@@ -5,7 +5,7 @@
 
 CC=g++ # Local Machine
 #CC=pgcpp  # HECToR
-CFLAGS=-c -g -O3 -Wall -Werror -pedantic -Wno-long-long # -fopenmp Local Machine
+CFLAGS=-c -g -O3 -Wall -Werror -pedantic -Wno-long-long -Wno-unused-result -rdynamic # -fopenmp Local Machine
 #CFLAGS=-c -O3 --pedantic #HECToR
 LDFLAGS=-lm
 LIBRARIES= # These are mpic++ or g++ flags: -fopenmp 
